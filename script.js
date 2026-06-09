@@ -277,9 +277,9 @@ var Game = /** @class */ (function () {
       _this.onAction();
     });
     document.addEventListener("touchstart", function (e) {
-      e.preventDefault();
-
-    });
+  e.preventDefault();
+  _this.onAction();
+  });
   }
   Game.prototype.updateState = function (newState) {
     for (var key in this.STATES)
