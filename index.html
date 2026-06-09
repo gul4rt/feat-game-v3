@@ -419,7 +419,7 @@
         const result = await enviarDados(dados);
         if (result.success) {
           showStatus('Cadastro realizado! Iniciando...', true);
-          setTimeout(() => { window.location.href = 'game.html'; }, 600);
+          setTimeout(() => { window.location.href = 'game-one.html'; }, 600);
         } else {
           showStatus(result.message || 'Erro ao salvar. Tente novamente.', false);
           setLoading(false);
