@@ -274,8 +274,9 @@ var Game = /** @class */ (function () {
       if (e.keyCode == 32) _this.onAction();
     });
     document.addEventListener("click", function (e) {
-      _this.onAction();
-    });
+  if (e.detail === 0) return; // e.detail == 0 significa que veio do teclado
+  _this.onAction();
+});
     document.addEventListener("touchstart", function (e) {
   e.preventDefault();
   _this.onAction();
