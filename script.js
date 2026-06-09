@@ -274,13 +274,12 @@ var Game = /** @class */ (function () {
       if (e.keyCode == 32) _this.onAction();
     });
     document.addEventListener("click", function (e) {
-  if (e.detail === 0) return; // e.detail == 0 significa que veio do teclado
-  _this.onAction();
-});
+      _this.onAction();
+    });
     document.addEventListener("touchstart", function (e) {
-  e.preventDefault();
-  _this.onAction();
-  });
+      e.preventDefault();
+
+    });
   }
   Game.prototype.updateState = function (newState) {
     for (var key in this.STATES)

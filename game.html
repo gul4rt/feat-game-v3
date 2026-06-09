@@ -33,5 +33,107 @@
         <div></div>
       </div>
     </div>
+  <!-- Popup de vitória -->
+  <div id="win-popup" style="
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(57, 54, 39, 0.75);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+  ">
+    <div style="
+      background-color: #D0CBC7;
+      border: 3px solid #424530;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      animation: popup-in 0.4s ease forwards;
+    ">
+      <h2 style="
+        margin: 0 0 12px 0;
+        font-size: clamp(26px, 6vw, 36px);
+        font-weight: 700;
+        color: #424530;
+        letter-spacing: -0.5px;
+      ">Parabéns!</h2>
+      <p style="
+        margin: 0 0 6px 0;
+        font-size: clamp(13px, 3vw, 16px);
+        color: #7F6C57;
+        line-height: 1.6;
+      ">Você venceu!</p>
+      <p style="
+        margin: 0 0 36px 0;
+        font-size: clamp(12px, 2.5vw, 14px);
+        color: #9E9380;
+        line-height: 1.6;
+      ">Mostre essa tela para retirar seu brinde.</p>
+      <button id="win-btn" style="
+        position: relative;
+        background-color: transparent;
+        color: #424530;
+        font-size: clamp(14px, 3vw, 18px);
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        padding: 14px 36px;
+        border: none;
+        cursor: pointer;
+      ">Jogar novamente</button>
+    </div>
+  </div>
+
+  <style>
+    @keyframes popup-in {
+      from { opacity: 0; transform: translateY(-30px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #win-btn::before,
+    #win-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid transparent;
+      animation: border-draw 2.4s infinite;
+    }
+    #win-btn::before {
+      border-top-color: #424530;
+      border-right-color: #424530;
+      animation-delay: 0s;
+    }
+    #win-btn::after {
+      border-bottom-color: #424530;
+      border-left-color: #424530;
+      animation-delay: 1.2s;
+    }
+    @keyframes border-draw {
+      0%   { clip-path: inset(0 100% 0 0); }
+      50%  { clip-path: inset(0 0% 0 0); opacity: 1; }
+      100% { clip-path: inset(0 0% 0 0); opacity: 0; }
+    }
+  </style>
+
+  <script>
+    // Observa quando o jogo entra no estado "won" e exibe o popup
+    var winPopup = document.getElementById('win-popup');
+    var container = document.getElementById('container');
+
+    var observer = new MutationObserver(function() {
+      if (container.classList.contains('won')) {
+        winPopup.style.display = 'flex';
+      }
+    });
+    observer.observe(container, { attributes: true, attributeFilter: ['class'] });
+
+    document.getElementById('win-btn').addEventListener('click', function(e) {
+      e.stopPropagation(); // evita propagar o click pro game
+      window.location.href = 'index.html';
+    });
+  </script>
   </body>
 </html>
