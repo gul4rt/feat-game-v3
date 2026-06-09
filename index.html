@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feat. | Comunicação Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Poppins:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: #D0CBC7;
+      color: #424530;
+      font-family: "Poppins", cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ── Main screen ── */
+    .screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-30px);
+      position: absolute;
+    }
+
+    .title {
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 6vw, 56px);
+      color: #424530;
+      text-align: center;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: clamp(11px, 1.8vw, 14px);
+      color: #7F6C57;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* ── Animated border button (same as game's start-button) ── */
+    .btn-outline {
+      position: relative;
+      background-color: transparent;
+      color: #424530;
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      padding: 14px 36px;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .btn-outline::before,
+    .btn-outline::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid transparent;
+      animation: border-draw 2.4s infinite;
+    }
+
+    .btn-outline::before {
+      border-top-color: #424530;
+      border-right-color: #424530;
+      animation-delay: 0s;
+    }
+
+    .btn-outline::after {
+      border-bottom-color: #424530;
+      border-left-color: #424530;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes border-draw {
+      0%   { clip-path: inset(0 100% 0 0); }
+      50%  { clip-path: inset(0 0% 0 0); opacity: 1; }
+      100% { clip-path: inset(0 0% 0 0); opacity: 0; }
+    }
+
+    /* ── Overlay / modal ── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(208, 203, 199, 0.92);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: #bdb8b4;
+      border: 2px solid #424530;
+      padding: clamp(28px, 5vw, 52px);
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      animation: modal-in 0.35s ease forwards;
+    }
+
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-title {
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #424530;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #424530;
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+      font-family: "Poppins", sans-serif;
+      transition: color 0.2s;
+    }
+
+    .close-btn:hover {
+      color: #393627;
+    }
+
+    /* ── Form ── */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 10px;
+      color: #424530;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      background-color: #D0CBC7;
+      border: 1px solid #424530;
+      color: #393627;
+      font-family: "Poppins", cursive;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-input::placeholder {
+      color: #9E9380;
+    }
+
+    .form-input:focus {
+      border-color: #424530;
+      background-color: #c4bfbb;
+    }
+
+    /* ── Submit button ── */
+    .btn-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      background-color: transparent;
+      color: #424530;
+      border: none;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .btn-submit::before,
+    .btn-submit::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      animation: border-draw 2.4s infinite;
+    }
+
+    .btn-submit::before {
+      border-top-color: #424530;
+      border-right-color: #424530;
+      animation-delay: 0s;
+    }
+
+    .btn-submit::after {
+      border-bottom-color: #424530;
+      border-left-color: #424530;
+      animation-delay: 1.2s;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ── Status ── */
+    .status {
+      margin-top: 14px;
+      padding: 10px 14px;
+      font-size: 10px;
+      line-height: 1.6;
+      display: none;
+      letter-spacing: 0.3px;
+    }
+
+    .status.success {
+      background-color: rgba(66, 69, 48, 0.15);
+      color: #424530;
+      border-left: 3px solid #424530;
+    }
+
+    .status.error {
+      background-color: rgba(120, 60, 60, 0.15);
+      color: #7a3a3a;
+      border-left: 3px solid #8a4040;
+    }
+
+    .loading-dots::after {
+      content: '';
+      animation: dots 1.5s steps(4, end) infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: ''; }
+      40%      { content: '.'; }
+      60%      { content: '..'; }
+      80%,100% { content: '...'; }
+    }
+
+    @media (max-width: 480px) {
+      .modal {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main screen -->
+  <div class="screen" id="mainScreen">
+    <h1 class="title">JOGUE E GANHE<br>UM BRINDE</h1>
+    <p class="subtitle">Quantos blocos você consegue empilhar?</p>
+    <button class="btn-outline" onclick="openForm()">Jogar</button>
+  </div>
+
+  <!-- Form overlay -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <button class="close-btn" onclick="closeForm()">×</button>
+      <p class="modal-title">Cadastre-se para jogar</p>
+
+      <form id="playerForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" class="form-input" placeholder="Seu nome completo" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="seu@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" class="form-input" placeholder="(00) 00000-0000" required />
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Começar</button>
+
+        <div id="statusMessage" class="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUSgAAjEtT_CNi3ZQJsJORghctAPXjs_6VAo1Dq0SyPMLCiWLslAQravJEW8UZii4tGg/exec';
+
+    function openForm() {
+      document.getElementById('overlay').classList.add('open');
+      setTimeout(() => document.getElementById('nome').focus(), 100);
+    }
+
+    function closeForm() {
+      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('playerForm').reset();
+      hideStatus();
+    }
+
+    function showStatus(msg, isSuccess) {
+      const el = document.getElementById('statusMessage');
+      el.textContent = msg;
+      el.className = 'status ' + (isSuccess ? 'success' : 'error');
+      el.style.display = 'block';
+    }
+
+    function hideStatus() {
+      const el = document.getElementById('statusMessage');
+      el.style.display = 'none';
+    }
+
+    function setLoading(on) {
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = on;
+      btn.innerHTML = on ? '<span class="loading-dots">Enviando</span>' : 'Começar';
+    }
+
+    function enviarDados(dados) {
+      return new Promise((resolve) => {
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.name = 'hidden_' + Date.now();
+
+        const form = document.createElement('form');
+        form.target = iframe.name;
+        form.method = 'POST';
+        form.action = GOOGLE_SCRIPT_URL;
+
+        Object.keys(dados).forEach(key => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = key;
+          input.value = dados[key];
+          form.appendChild(input);
+        });
+
+        const cleanup = () => {
+          window.removeEventListener('message', handler);
+          if (document.body.contains(iframe)) document.body.removeChild(iframe);
+          if (document.body.contains(form))   document.body.removeChild(form);
+        };
+
+        const handler = (e) => {
+          if (!e.origin.includes('google')) return;
+          let result;
+          if (typeof e.data === 'string') {
+            if (e.data.startsWith('SUCCESS:'))      result = { success: true };
+            else if (e.data.startsWith('ERROR:'))   result = { success: false, message: e.data.replace('ERROR:', '') };
+            else return;
+          } else { result = e.data; }
+          clearTimeout(tid);
+          cleanup();
+          resolve(result);
+        };
+
+        const tid = setTimeout(() => {
+          cleanup();
+          resolve({ success: true });
+        }, 15000);
+
+        window.addEventListener('message', handler);
+        document.body.appendChild(iframe);
+        document.body.appendChild(form);
+        form.submit();
+      });
+    }
+
+    document.getElementById('playerForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideStatus();
+
+      const dados = {
+        nome:     document.getElementById('nome').value.trim(),
+        email:    document.getElementById('email').value.trim(),
+        telefone: document.getElementById('telefone').value.trim(),
+      };
+
+      if (!dados.nome || !dados.email || !dados.telefone) {
+        showStatus('Preencha todos os campos para continuar.', false);
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const result = await enviarDados(dados);
+        if (result.success) {
+          showStatus('Cadastro realizado! Iniciando...', true);
+          setTimeout(() => { window.location.href = 'game.html'; }, 600);
+        } else {
+          showStatus(result.message || 'Erro ao salvar. Tente novamente.', false);
+          setLoading(false);
+        }
+      } catch {
+        showStatus('Erro inesperado. Tente novamente.', false);
+        setLoading(false);
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeForm();
+    });
+
+    ['nome', 'email', 'telefone'].forEach(id => {
+      document.getElementById(id).addEventListener('input', hideStatus);
+    });
+  </script>
+</body>
+</html>
